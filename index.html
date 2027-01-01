@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>System One · Decision model field guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f6f5ef;color:#122f2b;font:16px/1.5 system-ui;max-width:1180px;padding:0 4% 60px}
+header,nav,.row,.heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #bcc6bd}
+a{color:inherit;text-underline-offset:4px}
+small,label,header b,time{font: bold 12px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase}
+header b:before{content:"◩";color:#b74320;font-size:20px;margin-right:8px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:0}
+h1{font-size:clamp(56px,8vw,106px);letter-spacing:-.055em}
+h2{font-size:36px;letter-spacing:-.03em}
+h3{font-size:26px}
+.hero{padding:44px 0;display:grid;grid-template-columns:3fr 2fr;align-items:center}
+.hero p{max-width:520px;font-size:18px;margin-bottom:0}
+svg{width:100%;height:auto}
+main{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;align-items:start}
+select{font:inherit;background:transparent;padding:8px;border:1px solid #82938d;border-radius:6px;color:inherit;max-width:100%}
+article{display:grid;grid-template-columns:75px 1fr;gap:10px;padding:20px 0;border-top:1px solid #bcc6bd}
+time{color:#9a3515}
+p{margin:8px 0}
+.heading{margin-bottom:20px}
+aside{background:#103c36;color:#fff;padding:28px;border-radius:14px}
+aside small,output{color:#cdf990}
+aside h2{margin:8px 0 16px}
+input{width:100%;accent-color:#cdf990;margin:16px 0;cursor:pointer}
+output{font-size:25px}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-bottom:18px}
+i{aspect-ratio:1;border:1px solid #93b5ad;border-radius:4px;text-align:center;font-style:normal}
+.pass{background:#cdf990}.error{background:#ff946f;color:#132f2b}
+#stats div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #487069}
+summary{cursor:pointer;margin-top:20px}
+footer{margin-top:32px;border-top:1px solid;padding:20px 0}
+@media(max-width:820px){main{grid-template-columns:1fr}.hero{grid-template-columns:1fr;padding:28px 0}.hero svg{display:none}aside{grid-row:1;padding:20px}article{grid-template-columns:60px 1fr}header{font-size:14px}}
+a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+aside input{color:white;min-height:28px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:white;padding:12px}
+@media(min-width:821px){aside{position:sticky;top:16px}}
+@media(max-height:850px){aside{position:static}}
+</style>
+<a class="skip" href="#models">Skip to research log</a>
+<header><b>System One / Research</b><nav><a href="#models">Models</a><a href="#lab">Review lab</a><a href="#outlook">Outlook</a></nav></header>
+<section class="hero"><div><small>Field guide &nbsp; / &nbsp; Sep — Dec 2026</small>
+<h1>Decision models</h1><p>Which requests can a model route, and which need a second look? Explore eight developers and test a review policy.</p></div>
+<svg viewBox="0 0 400 210" aria-hidden="true">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#b4c4bb"/></pattern></defs>
+<rect width="400" height="210" fill="url(#dots)"/>
+<g stroke="#17534a" stroke-width="2" fill="none">
+<path d="M35 45 C130 45 90 105 185 105 M35 105H185 M35 165C130 165 90 105 185 105 M185 105C275 105 245 50 335 50"/>
+<path stroke="#c05226" d="M185 105C275 105 245 160 335 160"/>
+<g fill="#f6f5ef"><circle cx="35" cy="45" r="9"/><circle cx="35" cy="105" r="9"/><circle cx="35" cy="165" r="9"/></g></g>
+<path fill="#103c36" d="M185 62l43 43-43 43-43-43Z"/><circle fill="#cdf990" cx="185" cy="105" r="10"/>
+<circle cx="335" cy="50" r="16" fill="#17534a"/><rect x="320" y="145" width="30" height="30" fill="#c05226"/>
+</svg></section>
+<main><section id="models" tabindex="-1"><div class="heading"><h2>Research log</h2><select aria-label="Filter by developer" id="company"><option value="">All developers</option></select></div>
+<div id="entries" aria-live="polite"></div></section>
+<aside id="lab" tabindex="-1"><small>Interactive · Synthetic data</small><h2>When to defer</h2>
+<p>Route a case automatically if its score meets the threshold. Send the rest to a reviewer.</p>
+<div class="row"><label for="cut">Minimum score</label><output for="cut" id="value"></output></div>
+<input type="range" id="cut" min="50" max="100" value="85">
+<div id="grid" aria-hidden="true"></div><div id="stats" aria-live="polite"></div>
+<details><summary>How to read the 20 cases</summary><p>Green squares are correct routes. Orange crosses are mistakes. Outlines need review. Scores descend from left to right. These invented scores illustrate why even a high threshold can let a mistake through.</p><p id="examples"></p></details>
+<hr style="margin:26px 0 18px;border:0;border-top:1px solid #487069">
+<small>BC Public Service · Field notes</small><p>We worked with Clef, Jev and Laya and used Unsloth Studio for local testing.</p><a href="RESEARCH.md#field-notes">Read the research notes ↗</a>
+</aside></main>
+<footer id="outlook" tabindex="-1"><small>2027 outlook · Hypothesis</small><h2>More suppliers, fewer manual reviews?</h2><p>Watch for two new independent developers with reproducible evaluations. Test savings at the same error tolerance, including the time spent correcting mistakes.</p>
+<p><a href="RESEARCH.md">Field notes and sources</a> · <a href="README.md">Research methods</a> · Shaam Purushothaman Jayakumaran</p></footer>
+<script>
+// Preserve local Markdown links in downloaded copies.
+if (location.protocol === 'https:') {
+  for (const link of document.querySelectorAll('a[href*=".md"]')) {
+    link.href = 'https://github.com/jshaam7/system-one-models-research/blob/main/' + link.getAttribute('href');
+  }
+}
+const log = [
+['28 Dec','Perplexity','Decider Flash','Flash v1.2 retired. Recheck the review queue after migrating to v1.3.','docs.perplexity.ai/docs/resources/changelog'],
+['16 Dec','TypeSafe AI','Jev 1.16','A 24-month lifespan gives teams a window to plan validation and migration.','typesafe.ai/blog/jev-1-16'],
+['15 Dec','Google','Gemini Decision 2','Compare a PDF with its transcript to see whether layout changes the decision.','blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/'],
+['11 Dec','Cloudflare','Clef 2','Open weights and Workers AI access. Compare image and text inputs on the same forms.','developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/'],
+['18 Nov','Cloudflare','Clairic & Clairic-flash','Field extraction belongs upstream of routing. Measure both steps separately.','blog.cloudflare.com/open-clairic/'],
+['17 Nov','Microsoft','Microsoft-Decision-1.1','Generally available in Foundry. Test whether paraphrases change the review queue.','commandline.microsoft.com/microsoft-decision-model-ga/'],
+['12 Nov','Study','Scale Labs','A reference answer changed judge performance. Test the question design alongside the model.','labs.scale.com/blog/to-jev-or-not-to-jev'],
+['28 Oct','ConvAI Innovations','Laya','October guide spotlight. Check context limits and calibration on each local variant.','huggingface.co/convaiinnovations/laya'],
+['15 Oct','Liquid AI','d1-ultra','A hosted comparison for visual judgments. The later d1.3 series adds further options.','www.liquid.ai/blog/d1-ultra'],
+['09 Oct','Microsoft','Microsoft-Decision-1','Score a fixed set of answers in one pass. Check sensitivity to label order.','commandline.microsoft.com/microsoft-decision-1-model-foundry/'],
+['09 Oct','Cloudflare','Clef-omni','Expanded media support makes input format another variable to control.','blog.cloudflare.com/clef-faster-cheaper-multimodal/'],
+['01 Oct','Amazon','Strands Decider 2B','A small model for local experiments. Compare memory use and response time with Laya.','strandsagents.com/blog/introducing-strands-decider/'],
+['01 Oct','Cloudflare','Clef & Clef-flash','Open weights make a local comparison possible. Include GPU costs in the test.','blog.cloudflare.com/clef-decision-models/'],
+['15 Sep','TypeSafe AI','Jev','Define the allowed outcomes first, then ask a question about the supplied evidence.','typesafe.ai/blog/introducing-system-one-models-and-jev']
+];
+const get=id=>document.getElementById(id);
+const company=get('company');
+for(const name of [...new Set(log.map(row=>row[1]))].sort()){
+ if(name!=='Study') company.add(new Option(name,name));
+}
+function render(){
+ get('entries').innerHTML=log.filter(row=>!company.value||company.value===row[1])
+ .map(([date,name,title,body,url])=>`<article><time>${date}</time><div><small>${name}</small><h3>${title}</h3><p>${body}</p><a href="https://${url}" aria-label="Read source for ${title.replaceAll("&","&amp;")}">Read source ↗</a></div></article>`).join('');
+}
+company.onchange=render;
+render();
+const scores=[99,98,97,96,95,94,93,92,90,89,87,85,83,80,77,73,70,64,58,51];
+const errors=new Set([94,83,77,64,51]);
+get('examples').textContent='Scores (* incorrect) '+scores.map(s=>s+(errors.has(s)?'*':'')).join(', ');
+function calculate(){
+ const threshold=Number(get('cut').value);
+ get('value').value=threshold+'%';
+ let correct=0,wrong=0;
+ get('grid').innerHTML=scores.map(score=>{
+  if(score<threshold)return '<i></i>';
+  if(errors.has(score)){wrong++;return '<i class="error">×</i>'}
+  correct++;return '<i class="pass"></i>';
+ }).join('');
+ get('stats').innerHTML=[['Correct routes',correct],['Misroutes',wrong],['Manual reviews',scores.length-correct-wrong],['Automated share',(correct+wrong)*100/scores.length+'%']]
+ .map(([key,count])=>`<div>${key}<b>${count}</b></div>`).join('');
+}
+get('cut').oninput=calculate;
+calculate();
+</script>
+</html>

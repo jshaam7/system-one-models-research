@@ -1,9 +1,19 @@
 # System One Models Research Guide
 
-**Jev, Laya, and practical workflows for bounded AI decisions**  
+**[Open the interactive decision model explorer ↗](https://jshaam7.github.io/system-one-models-research/)**
+
+**Clef, Jev, Laya and the changing market for bounded AI decisions**<br>
 **Author:** Shaam Purushothaman Jayakumaran  
-**Research snapshot:** 28 October 2026  
-**Status:** Literature synthesis and proposed experiment design. No original benchmark results are reported.
+**Research snapshot:** September–December 2026 · Updated 1 January 2027<br>
+**Status:** Literature synthesis, field notes and proposed experiments. No original benchmark results are reported.
+
+**Start here** · [Company guide and 2027 outlook](RESEARCH.md) · [BC research and Unsloth Studio](RESEARCH.md#field-notes) · [Evaluation methods](#12-evaluation-and-calibration)
+
+For offline use, download the repository and open `index.html` in a browser. The explorer filters the release timeline by company and lets you change a review threshold on fabricated examples. It sends no records to a model.
+
+**Hands-on research** · We worked with Clef, Jev and Laya and used Unsloth Studio for local testing. The [expanded company guide](RESEARCH.md#what-the-larger-providers-change) also examines Microsoft Decision, Amazon Strands Decider and Google Gemini Decision through published sources.
+
+**What changed since September?** Jev made a typed question the starting point. By December, teams could compare several open and hosted models, including Clef 2, and had a practical reason to track versions. Perplexity retired a Flash revision while TypeSafe announced longer support for Jev. A model upgrade can change which cases reach a reviewer even when the API stays the same. [Release evidence](RESEARCH.md#release-log)
 
 This guide investigates when a typed decision model could improve a classification or matching workflow, what it would take to run one, and how to establish whether the added complexity is worthwhile. It consolidates four working documents into one public research reference. The main recommendation is to compare decision models with simple baselines on the same records and select an approach using error cost, review effort, deployment constraints, and measured performance.
 
@@ -49,7 +59,7 @@ Evidence is separated into four categories throughout this guide:
 | Research recommendation | A proposed design or interpretation in this guide. |
 | Unverified hypothesis | An expected benefit that needs an experiment. |
 
-No model was downloaded, trained, or queried while preparing this guide. Setup examples are documentation-grounded starting points, not verified integrations. API names, checkpoints, packages, pricing, and desktop interfaces can change. Record exact versions when running an experiment.
+The October literature review and this editorial update include no new model runs. The separate field note describes earlier exploration. Setup examples are documentation-grounded starting points, not verified integrations. API names, checkpoints, packages, pricing, and desktop interfaces can change. Record exact versions when running an experiment.
 
 ## 2 What System One models do
 
@@ -73,8 +83,12 @@ Language generation remains useful for drafting, summarization, and explanation.
 
 ## 3 Models and alternatives
 
+See the [company comparison](RESEARCH.md#company-guide) for version-specific sources and proposed tests.
+
 | Approach | Access and control | Useful research role | Main tradeoff |
 | --- | --- | --- | --- |
+| Clef / Clef-flash / Clef 2 | Open weights and hosted options | Compare document images against text-only routing | Local hardware and runtime support vary by revision. |
+| Liquid d1 and Perplexity Decider | Hosted comparison arms | Test provider portability | Revalidate output fields and review thresholds. |
 | Jev | Hosted TypeSafe API | Test a managed typed decision service | External service dependencies and processing terms need assessment. |
 | Laya | Open weights and local serving | Test private inference and domain adaptation | The operator owns dependencies, serving, calibration, and maintenance. |
 | Deterministic rules | Fully controlled application logic | Establish a transparent baseline | Rules become difficult to maintain for broad language variation. |
@@ -182,7 +196,7 @@ Three paths serve different purposes. The desktop path offers a quick local demo
 
 ### Method A Local Decision API through Unsloth
 
-The documented desktop workflow is to install Unsloth, open Settings, then API, enable the Decision API, select a model, and wait for loading. The same interface provides access-token controls. Use the displayed server address and port. The documentation example uses `http://localhost:8888/v1/systemone`. [S4]
+The documented desktop workflow is to install Unsloth, open Settings → API & Deploy → Decision, turn on Serve requests, select a model, and wait for loading. The same interface provides access-token controls. Use the displayed server address and port. The documentation example uses `http://localhost:8888/v1/systemone`. [S4]
 
 The following original example uses only Python's standard library. Set `DECISION_URL`, `DECISION_MODEL`, and, where required, `DECISION_API_KEY` in your environment. For a local smoke test, the defaults target the documented Unsloth endpoint. Do not place secrets in the source file.
 
@@ -432,11 +446,11 @@ These are proposed paths, not claims that implementations already exist. Do not 
 
 A future result table should record task, dataset version, model revision, configuration, calibration method, test size, accuracy or task metric, coverage, latency, and cost assumptions. Until experiments run, state “not evaluated” rather than inserting plausible numbers.
 
-Suggested repository description: “Research notes and evaluation designs for System One decision models, comparing Jev, Laya, and conventional baselines for classification and entity matching.”
+The interactive explorer and research update live at the repository root alongside this guide.
 
 ## 17 Sources and consolidation notes
 
-Sources below were checked on 28 October 2026. Capability descriptions are drawn from primary project sources. Publisher benchmarks are not treated as independent validation. Links point to evolving pages; pin revisions or archive permitted metadata when running experiments.
+The original source list dates to 28 October 2026. See the [update](RESEARCH.md) for additional references. Capability descriptions are drawn from primary project sources. Publisher benchmarks are not treated as independent validation. Links point to evolving pages; pin revisions or archive permitted metadata when running experiments.
 
 - **[S1] TypeSafe AI.** [Introducing System One Models and Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev). Source for the model category and hosted service framing.
 - **[S2] ConvAI Innovations.** [Laya model card](https://huggingface.co/convaiinnovations/laya). Source for checkpoint variants, context limitations, calibration caveats, and developer-reported performance limitations.
