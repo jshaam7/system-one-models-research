@@ -457,3 +457,13 @@ Sources below were checked on 28 October 2026. Capability descriptions are drawn
 | `Laya_Decision_Model_Exploration_Guide.docx` | Retained local-inference and calibration lessons; generalized the historical tax-prioritization concept for public research. |
 
 The consolidation removes unsupported implications that typed outputs eliminate decision errors, that confidence is inherently trustworthy, or that an on-device workflow is automatically approved for sensitive data. Entity resolution, total-cost analysis, and the repository roadmap are research extensions. They are explicitly proposals rather than reported findings.
+
+## License and attribution
+
+© 2026 Shaam Purushothaman Jayakumaran. The original research prose and original explanatory text in the tables of this guide are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([full terms](LICENSE)).
+
+You may share and adapt that writing, including commercially. Credit the author, link to the guide and license, and indicate changes. For example, if you shorten the guide, you can use the following credit.
+
+> Adapted from [System One Models Research Guide](https://github.com/jshaam7/system-one-models-research) by Shaam Purushothaman Jayakumaran, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Abridged for this edition.
+
+This grant excludes code snippets, API payloads, datasets, model weights, third-party quotations and material from cited or linked works. Those materials remain subject to their respective terms.
