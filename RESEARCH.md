@@ -51,6 +51,22 @@ These three companies are literature comparisons. The hands-on work described ab
 
 **Related task** · Cloudflare’s [Clairic and Clairic-flash](https://blog.cloudflare.com/open-clairic/) extract fields. For a form, extracting an expiry date and deciding which queue should handle it are different evaluations. Score field accuracy separately, then compare routing with corrected fields versus extracted fields to locate downstream errors.
 
+## Decision heads
+
+A language model can select a queue by writing a label, by comparing the likelihoods of label tokens, or by passing its internal representations to a trained scoring layer. Only the third approach requires a dedicated decision head. An API returning probabilities alone cannot establish which method it uses.
+
+| Backbone | What was trained or released | Evidence |
+|---|---|---|
+| Qwen3.8-27B | The original Clef checkpoint keeps the vision encoder. A small transformer reads the final hidden states and jointly scores options across questions. Normalize the logits separately for each question. | [Cloudflare model card and head files](https://huggingface.co/Cloudflare/clef) |
+| Qwen3.5-0.8B and 2B | Unsloth trained a Clef head with low-rank adaptation (LoRA). The team reports typed-decision accuracy rising from 36% to 73% and 33% to 78%, respectively. The setup changes both the head and the backbone adapters, so these gains cannot be attributed to the head alone. | [Unsloth training recipe and results](https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth) |
+| Gemma 4 E4B IT | Strands publishes adapters and a scoring head for the text decoder. The published checkpoint averages option scores from three heads and includes calibration. Load the head alongside the adapter when reproducing it. | [Strands Decider E4B model card](https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v1-2610) |
+
+### Proposed Qwen comparison
+
+Start with one pinned Qwen3.5-2B revision and the same fabricated routing task across four runs. Compare constrained label generation, label-token scoring, a trained head on a frozen backbone, and that head plus LoRA. Use equal-length label codes and rotate their meanings to detect token preferences. Use identical examples and splits for the two trained runs. Keep paraphrases together and reserve separate data for calibration and testing.
+
+Measure misroutes per 1,000 requests at the same review capacity, plus latency, peak memory and calibration error. Compare the two trained runs to estimate the incremental effect of LoRA. Test Gemma separately because changing both architecture and training data prevents a clean attribution. These are proposed experiments. No internal checkpoints or results are inferred.
+
 ## Release log
 
 | 2026 | Evidence and significance |
@@ -68,8 +84,11 @@ These three companies are literature comparisons. The hands-on work described ab
 | 15 Dec | [Google releases Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) with native PDF and media inputs. |
 | 16 Dec | [TypeSafe announces Jev 1.16](https://typesafe.ai/blog/jev-1-16) with a 24-month lifespan and 12 months’ deprecation notice under LTSafe. |
 | 28 Dec | [Perplexity sunsets pplx-decider-flash-v1.2](https://docs.perplexity.ai/docs/resources/changelog). The provider recommends recalibrating after migration to v1.3. Standard v1.2 was unaffected by this notice. |
+| 28 Dec | [Iannelli and Ai revisit reranking benchmarks](https://arxiv.org/abs/2612.45640). Missing relevance labels complicate comparisons between a specialist and a decision model. |
 
 ### What the independent evidence changes
+
+In their [December preprint](https://arxiv.org/abs/2612.45640), a dedicated reranker beat Kev on all ten collections under standard scoring. Across eight audited collections, Kev retrieved about 1.7 times as many passages without relevance judgments in its top ten. The authors’ audit still favored the reranker on average. For entity matching, sample unlabelled candidates from both systems for blind review before counting them as false matches. This is a proposed transfer of the evaluation method, not a claim about matching accuracy.
 
 [Scale Labs](https://labs.scale.com/blog/to-jev-or-not-to-jev) reported 66.6–84.6% JudgeBench accuracy across 14 models on a direct A/B judgment. With a reference answer per prompt, eleven judges reached 90.3–93.4%. Those ranges cover different groups and protocols. Subtracting them would give a misleading estimate of a single model’s improvement. The study also found that text addressing the grader reversed 0–49% of previously correct verdicts depending on the judge.
 

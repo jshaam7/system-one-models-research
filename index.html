@@ -42,9 +42,16 @@ aside input{color:white;min-height:28px}
 .skip:focus{left:12px;top:12px;background:white;padding:12px}
 @media(min-width:821px){aside{position:sticky;top:16px}}
 @media(max-height:850px){aside{position:static}}
+#heads{border-block:1px solid #bcc6bd;padding:22px 0;margin-bottom:32px}
+#heads h2{font-size:30px}
+#heads select{max-width:100%;font-size:15px}
+#heads p{max-width:80ch}
+#heads small{color:#9a3515}
+#heads a{display:inline-block;margin-right:18px}
+#heads .heading{margin:6px 0 12px}
 </style>
 <a class="skip" href="#models">Skip to research log</a>
-<header><b>System One / Research</b><nav><a href="#models">Models</a><a href="#lab">Review lab</a><a href="#outlook">Outlook</a></nav></header>
+<header><b>System One / Research</b><nav><a href="#heads">Decision heads</a><a href="#models">Models</a><a href="#lab">Review lab</a><a href="#outlook">Outlook</a></nav></header>
 <section class="hero"><div><small>Field guide &nbsp; / &nbsp; Sep — Dec 2026</small>
 <h1>Decision models</h1><p>Which requests can a model route, and which need a second look? Explore eight developers and test a review policy.</p></div>
 <svg viewBox="0 0 400 210" aria-hidden="true">
@@ -57,6 +64,15 @@ aside input{color:white;min-height:28px}
 <path fill="#103c36" d="M185 62l43 43-43 43-43-43Z"/><circle fill="#cdf990" cx="185" cy="105" r="10"/>
 <circle cx="335" cy="50" r="16" fill="#17534a"/><rect x="320" y="145" width="30" height="30" fill="#c05226"/>
 </svg></section>
+<section id="heads" tabindex="-1" aria-labelledby="headTitle">
+<small>Architecture comparison</small>
+<div class="heading"><h2 id="headTitle">How does the model choose?</h2>
+<select id="backbone" aria-label="Choose a decision head example">
+<option>Qwen3.8 · Clef</option><option>Qwen3.5 · Unsloth</option><option>Gemma 4 · Strands</option>
+</select></div>
+<div aria-live="polite"><strong id="design"></strong><p id="explanation"></p></div>
+<a id="evidence">Source</a><a href="RESEARCH.md#decision-heads">See the proposed experiment →</a>
+</section>
 <main><section id="models" tabindex="-1"><div class="heading"><h2>Research log</h2><select aria-label="Filter by developer" id="company"><option value="">All developers</option></select></div>
 <div id="entries" aria-live="polite"></div></section>
 <aside id="lab" tabindex="-1"><small>Interactive · Synthetic data</small><h2>When to defer</h2>
@@ -77,7 +93,13 @@ if (location.protocol === 'https:') {
     link.href = 'https://github.com/jshaam7/system-one-models-research/blob/main/' + link.getAttribute('href');
   }
 }
+const architectures = [
+ ['Released checkpoint · Joint scoring','Clef reads Qwen3.8-27B’s hidden states and scores the allowed options together. Each question gets its own probability distribution.','https://huggingface.co/Cloudflare/clef','Clef model card'],
+ ['Training recipe · Head plus LoRA','Unsloth trained a Clef head alongside Qwen3.5 adapters. To isolate what the adapters add, compare with a head trained on a frozen backbone.','https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth','Unsloth training guide'],
+ ['Released adapter · Three scoring heads','Strands Decider E4B uses Gemma’s text decoder. It averages three scores per option and applies calibration. The adapter alone cannot reproduce this behavior.','https://huggingface.co/StrandsAgents/strands-decider-E4B-gemma4-v1-2610','Strands model card']
+];
 const log = [
+['28 Dec','Study','Kev and missing judgments','A dedicated reranker led across ten collections. Check how often each system surfaces passages without relevance labels.','arxiv.org/abs/2612.45640'],
 ['28 Dec','Perplexity','Decider Flash','Flash v1.2 retired. Recheck the review queue after migrating to v1.3.','docs.perplexity.ai/docs/resources/changelog'],
 ['16 Dec','TypeSafe AI','Jev 1.16','A 24-month lifespan gives teams a window to plan validation and migration.','typesafe.ai/blog/jev-1-16'],
 ['15 Dec','Google','Gemini Decision 2','Compare a PDF with its transcript to see whether layout changes the decision.','blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/'],
@@ -94,6 +116,15 @@ const log = [
 ['15 Sep','TypeSafe AI','Jev','Define the allowed outcomes first, then ask a question about the supplied evidence.','typesafe.ai/blog/introducing-system-one-models-and-jev']
 ];
 const get=id=>document.getElementById(id);
+function showArchitecture(){
+ const [design,description,url,title]=architectures[get('backbone').selectedIndex];
+ get('design').textContent=design;
+ get('explanation').textContent=description;
+ get('evidence').href=url;
+ get('evidence').textContent=title+' ↗';
+}
+get('backbone').onchange=showArchitecture;
+showArchitecture();
 const company=get('company');
 for(const name of [...new Set(log.map(row=>row[1]))].sort()){
  if(name!=='Study') company.add(new Option(name,name));

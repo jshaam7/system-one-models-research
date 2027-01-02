@@ -7,7 +7,7 @@
 **Research snapshot:** September–December 2026 · Updated 1 January 2027<br>
 **Status:** Literature synthesis, field notes and proposed experiments. No original benchmark results are reported.
 
-**Start here** · [Company guide and 2027 outlook](RESEARCH.md) · [BC research and Unsloth Studio](RESEARCH.md#field-notes) · [Evaluation methods](#12-evaluation-and-calibration)
+**Start here** · [Qwen and Gemma decision heads](RESEARCH.md#decision-heads) · [Company guide and 2027 outlook](RESEARCH.md) · [BC research and Unsloth Studio](RESEARCH.md#field-notes) · [Evaluation methods](#12-evaluation-and-calibration)
 
 For offline use, download the repository and open `index.html` in a browser. The explorer filters the release timeline by company and lets you change a review threshold on fabricated examples. It sends no records to a model.
 
